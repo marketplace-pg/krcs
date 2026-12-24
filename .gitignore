@@ -1,0 +1,8 @@
+.env
+node_modules/
+release/
+android/
+ios/
+administration/private-data/
+*.log
+.DS_Store

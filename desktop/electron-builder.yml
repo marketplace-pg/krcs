@@ -1,0 +1,18 @@
+appId: pg.marketplace.krcsadmin
+productName: KRCS Administration
+directories:
+  output: release
+files:
+  - desktop/**/*
+win:
+  target:
+    - nsis
+    - msi
+  icon: assets/logo/icon-256.png
+mac:
+  target:
+    - dmg
+  icon: assets/logo/icon-512.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

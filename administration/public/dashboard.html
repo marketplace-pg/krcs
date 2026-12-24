@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b46"><title>KRCS Administration Dashboard</title><link rel="icon" href="/assets/logo/icon-192.png"><link rel="stylesheet" href="/admin/admin.css"><link rel="manifest" href="/admin/admin.webmanifest"></head><body><div id="appView" class="app" hidden><aside class="sidebar"><div class="sidebrand"><img src="/assets/logo/krcs-official-logo.png" alt="KRCS"><div><b>KRCS</b><small>ADMINISTRATION</small></div></div><nav><button class="nav active" data-tab="editor"> <span>▣</span> Website editor</button><button class="nav" data-tab="admins"><span>♙</span> Administrator control</button><button class="nav" data-tab="activity"><span>◷</span> Activity log</button><button class="nav" data-tab="install"><span>⇩</span> App installation</button></nav><div class="sidebottom"><span class="secure-dot"></span> Secure administration<button id="logoutBtn" class="logout">Sign out</button></div></aside>
+<main class="main"><header class="tophead"><div><div class="eyebrow">KR CLEANING SERVICE NCD</div><h1 id="viewTitle">Website editor</h1></div><div class="identity"><span id="adminName">Administrator</span><span class="avatar">KR</span></div></header>
+<section id="editorTab" class="tab">
+  <div class="toolbar editor-toolbar">
+    <label class="select-label">Website page<select id="pageSelect"></select></label>
+    <div class="toolbar-actions">
+      <button id="editToggle" class="primary">Enable visual editing</button>
+      <button id="undoBtn" class="ghost" disabled title="Undo">Undo</button>
+      <button id="redoBtn" class="ghost" disabled title="Redo">Redo</button>
+      <button id="reloadBtn" class="ghost">Reload</button>
+      <button id="previewBtn" class="ghost">Preview website</button>
+      <button id="newPageBtn" class="ghost">New page</button>
+      <button id="deletePageBtn" class="ghost">Delete page</button>
+      <button id="saveBtn" class="ghost" disabled>Save draft</button>
+      <button id="publishBtn" class="publish" disabled>Publish to GitHub</button>
+    </div>
+  </div>
+  <div class="editor-layout">
+    <div class="preview-wrap">
+      <div class="preview-label">
+        <span class="live-dot"></span> LIVE PAGE PREVIEW
+        <span id="editStatus" class="muted">· editing off</span>
+        <div class="device-switch" aria-label="Preview size">
+          <button data-device="desktop" class="active">Desktop</button>
+          <button data-device="tablet">Tablet</button>
+          <button data-device="mobile">Mobile</button>
+        </div>
+      </div>
+      <div class="preview-stage"><iframe id="preview" title="Website page preview" sandbox="allow-same-origin allow-scripts allow-forms allow-popups"></iframe></div>
+    </div>
+    <aside class="properties">
+      <h2>Visual properties</h2>
+      <div id="selectionInfo" class="selection">No element selected</div>
+
+      <div id="textControls" class="property-group" hidden>
+        <label>Text / content<textarea id="textValue" rows="5"></textarea></label>
+        <label>Font size<input id="fontSize" type="text" placeholder="e.g. 32px or 2rem"></label>
+        <label>Font weight<select id="fontWeight"><option value="">Default</option><option>300</option><option>400</option><option>600</option><option>700</option><option>800</option></select></label>
+        <label>Text alignment<select id="textAlign"><option value="">Default</option><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option><option value="justify">Justify</option></select></label>
+        <label>Line height<input id="lineHeight" type="text" placeholder="e.g. 1.5"></label>
+      </div>
+
+      <div id="linkControls" class="property-group" hidden>
+        <label>Link text<input id="linkText" type="text"></label>
+        <label>Destination URL<input id="linkUrl" type="text" placeholder="https:// or /page.html"></label>
+        <label class="check-label"><input id="linkNewTab" type="checkbox"> Open in new tab</label>
+      </div>
+
+      <div id="imageControls" class="property-group" hidden>
+        <img id="imagePreview" class="property-image" alt="">
+        <label>Alternative text<input id="imageAlt" type="text"></label>
+        <label>Width<input id="imageWidth" type="text" placeholder="e.g. 100%, 320px"></label>
+        <label>Height<input id="imageHeight" type="text" placeholder="e.g. auto, 240px"></label>
+        <label>Object fit<select id="objectFit"><option value="">Default</option><option>cover</option><option>contain</option><option>fill</option><option>none</option></select></label>
+        <label>Border radius<input id="borderRadius" type="text" placeholder="e.g. 12px"></label>
+      </div>
+
+      <div id="buttonControls" class="property-group" hidden>
+        <label>Button text<input id="buttonText" type="text"></label>
+        <label>Destination URL<input id="buttonUrl" type="text"></label>
+        <label>Button width<input id="buttonWidth" type="text" placeholder="auto or 100%"></label>
+        <label>Padding<input id="buttonPadding" type="text" placeholder="e.g. 12px 18px"></label>
+      </div>
+
+      <div id="layoutControls" class="property-group">
+        <label>Text colour<input id="textColor" type="color" value="#102b46"></label>
+        <label>Background colour<input id="backgroundColor" type="color" value="#ffffff"></label>
+        <label>Border colour<input id="borderColor" type="color" value="#dce4eb"></label>
+        <label>Padding<input id="elementPadding" type="text" placeholder="e.g. 20px"></label>
+        <label>Margin<input id="elementMargin" type="text" placeholder="e.g. 20px 0"></label>
+        <label>Width<input id="elementWidth" type="text" placeholder="auto, 100%, 320px"></label>
+        <label>Minimum height<input id="elementMinHeight" type="text" placeholder="e.g. 300px"></label>
+      </div>
+
+      <div class="upload-box">
+        <label class="upload-label">Replace selected image or add a new image
+          <input id="imageUpload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled>
+        </label>
+        <small class="muted">PNG, JPEG, WEBP or GIF. Maximum 8 MB.</small>
+      </div>
+
+      <div class="structure-actions">
+        <label>Add element<select id="addType"><option value="heading">Heading</option><option value="paragraph">Paragraph</option><option value="link">Link</option><option value="button">Button</option><option value="image">Image</option><option value="container">Container</option><option value="section">Section</option><option value="list">List</option></select></label>
+        <button id="addElementBtn" class="ghost" disabled>Add after selection</button>
+        <button id="duplicateBtn" class="ghost" disabled>Duplicate</button>
+        <button id="deleteBtn" class="danger" disabled>Delete</button>
+      </div>
+      <div id="editorMessage" class="message"></div>
+    </aside>
+  </div>
+</section>
+<section id="adminsTab" class="tab" hidden><div class="panel"><h2>Administrator governance</h2><p>Exactly two active administrator accounts are permitted. The owner can replace the other administrator; the system generates credentials and retains two active accounts.</p><div id="adminList" class="admin-list"></div><div class="rule"></div><h3>Replace an administrator</h3><label>Administrator account to replace<select id="replaceSelect"></select></label><label class="transfer-check"><input id="transferOwnership" type="checkbox"> Transfer ownership to the newly generated administrator</label><button id="replaceBtn" class="primary">Generate replacement account</button><div id="replacementResult" class="generated" hidden></div><p class="muted">The generated password is shown once. Deliver it to the replacement administrator through a separate secure channel.</p></div></section>
+<section id="activityTab" class="tab" hidden><div class="panel"><h2>Recent administrative activity</h2><div id="activityList" class="activity-list"></div></div></section>
+<section id="installTab" class="tab" hidden><div class="panel"><h2>Install KRCS Administration</h2><p>Install options are shown for the device you are using. Platform installers must be built, signed and uploaded by the project operator before download links can be enabled.</p><div class="install-grid"><article><b>Android</b><span>APK package</span><small>Requires a signed Android build.</small></article><article><b>Windows</b><span>EXE / MSIX</span><small>Requires a signed desktop build.</small></article><article><b>macOS</b><span>DMG package</span><small>Requires Apple signing and notarization.</small></article><article><b>iPhone</b><span>Apple distribution</span><small>Requires TestFlight or App Store distribution.</small></article></div><button id="pwaInstall" class="primary" hidden>Install supported web app</button><p class="muted">The browser version remains available. Native installation packages are not represented as available until verified.</p></div></section>
+</main></div><script src="/admin/admin.js" defer></script><script>if("serviceWorker" in navigator){navigator.serviceWorker.register("/admin/sw.js").catch(()=>{});}</script></body></html>

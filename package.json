@@ -1,0 +1,55 @@
+{
+  "name": "krcs-official-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KR Cleaning Service NCD official website and administration platform",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "scripts": {
+    "start": "node administration/server/server.mjs",
+    "dev": "HOST=127.0.0.1 node administration/server/server.mjs",
+    "desktop": "electron desktop/main.cjs",
+    "desktop:build": "electron-builder --config desktop/electron-builder.yml",
+    "mobile:sync": "cap sync",
+    "mobile:android": "cap open android",
+    "mobile:ios": "cap open ios"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "pg.marketplace.krcsadmin",
+    "productName": "KRCS Administration",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop/**/*",
+      "assets/logo/icon-512.png"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "msi"
+      ],
+      "icon": "assets/logo/icon-256.png"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "assets/logo/icon-512.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
