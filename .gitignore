@@ -1,8 +1,17 @@
-.env
+# Dependencies
 node_modules/
-release/
-android/
-ios/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Administrator credentials and private records
 administration/private-data/
+
+# Logs and local configuration
 *.log
-.DS_Store
+
+# Build outputs
+release/
+dist/
